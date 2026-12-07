@@ -14,10 +14,39 @@ jobs:
       - name: Fix Manifest
         run: |
           python3 -c '
-          s = open("app/src/main/AndroidManifest.xml").read()
-          import re
-          s = re.sub(r"\[([^\]]+)\]\([^\)]+\)", r"\1", s)
-          open("app/src/main/AndroidManifest.xml", "w").write(s)
+          import base64
+          data = (
+              "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPG1hbmlmZXN0IHhtbG5zOmFuZHJvaWQ9Imh0"
+              "dHA6Ly9zY2hlbWFzLmFuZHJvaWQuY29tL2Fway9yZXMvYW5kcm9pZCI+CiAgICA8dXNlcy1wZXJtaXNzaW9uIGFu"
+              "ZHJvaWQ6bmFtZT0iYW5kcm9pZC5wZXJtaXNzaW9uLkNBTExfUEhPTkUiIC8+CiAgICA8dXNlcy1wZXJtaXNzaW9u"
+              "IGFuZHJvaWQ6bmFtZT0iYW5kcm9pZC5wZXJtaXNzaW9uLk1BTkFHRV9PV05fQ0FMTFMiIC8+CiAgICA8dXNlcy1w"
+              "ZXJtaXNzaW9uIGFuZHJvaWQ6bmFtZT0iYW5kcm9pZC5wZXJtaXNzaW9uLlJFQURfUEhPTkVfU1RBVEUiIC8+CiAg"
+              "ICA8YXBwbGljYXRpb24KICAgICAgICBhbmRyb2lkOmFsbG93QmFja3VwPSJ0cnVlIgogICAgICAgIGFuZHJvaWQ6"
+              "bGFiZWw9IlNpY25vcnAgRGlhbGVyIgogICAgICAgIGFuZHJvaWQ6c3VwcG9ydHNScmw9InRydWUiCiAgICAgICAg"
+              "YW5kcm9pZDp0aGVtZT0iQHN0eWxlL1RoZW1lLkFwcENvbXBhdC5EYXlOaWdodC5Ob0FjdGlvbkJhciI+CiAgICAg"
+              "ICAgPGFjdGl2aXR5CiAgICAgICAgICAgIGFuZHJvaWQ6bmFtZT0iLk1haW5BY3Rpdml0eSIKICAgICAgICAgICAg"
+              "YW5kcm9pZDpleHBvcnRlZD0idHJ1ZSI+CiAgICAgICAgICAgIDxpbnRlbnQtZmlsdGVyPgogICAgICAgICAgICAg"
+              "ICAgPGFjdGlvbiBhbmRyb2lkOm5hbWU9ImFuZHJvaWQuaW50ZW50LmFjdGlvbi5NQUlOIiAvPgogICAgICAgICAg"
+              "ICAgICAgPGNhdGVnb3J5IGFuZHJvaWQ6bmFtZT0iYW5kcm9pZC5pbnRlbnQuY2F0ZWdvcnkuTEFVTkNIRVIiIC8+"
+              "CiAgICAgICAgICAgIDwvaW50ZW50LWZpbHRlcj4KICAgICAgICAgICAgPGludGVudC1maWx0ZXI+CiAgICAgICAg"
+              "ICAgICAgICA8YWN0aW9uIGFuZHJvaWQ6bmFtZT0iYW5kcm9pZC5pbnRlbnQuYWN0aW9uLkRJQUwiIC8+CiAgICAg"
+              "ICAgICAgICAgICA8Y2F0ZWdvcnkgYW5kcm9pZDpuYW1lPSJhbmRyb2lkLmludGVudC5jYXRlZ29yeS5ERUZBVUxU"
+              "IiAvPgogICAgICAgICAgICA8L2ludGVudC1maWx0ZXI+CiAgICAgICAgICAgIDxpbnRlbnQtZmlsdGVyPgogICAg"
+              "ICAgICAgICAgICAgPGFjdGlvbiBhbmRyb2lkOm5hbWU9ImFuZHJvaWQuaW50ZW50LmFjdGlvbi5ESUFMIiAvPgog"
+              "ICAgICAgICAgICAgICAgPGNhdGVnb3J5IGFuZHJvaWQ6bmFtZT0iYW5kcm9pZC5pbnRlbnQuY2F0ZWdvcnkuREVG"
+              "QVVMVCIgLz4KICAgICAgICAgICAgICAgIDxkYXRhIGFuZHJvaWQ6c2NoZW1lPSJ0ZWwiIC8+CiAgICAgICAgICAg"
+              "IDwvaW50ZW50LWZpbHRlcj4KICAgICAgICA8L2FjdGl2aXR5PgogICAgICAgIDxhY3Rpdml0eQogICAgICAgICAg"
+              "ICBhbmRyb2lkOm5hbWU9Ii5DYWxsQWN0aXZpdHkiCiAgICAgICAgICAgIGFuZHJvaWQ6ZXhwb3J0ZWQ9InRydWUi"
+              "CiAgICAgICAgICAgIGFuZHJvaWQ6bGF1bmNoTW9kZT0ic2luZ2xlVGFzayIgLz4KICAgICAgICA8c2VydmljZQog"
+              "ICAgICAgICAgICBhbmRyb2lkOm5hbWU9Ii5NeUluQ2FsbFNlcnZpY2UiCiAgICAgICAgICAgIGFuZHJvaWQ6cGVy"
+              "bWlzc2lvbj0iYW5kcm9pZC5wZXJtaXNzaW9uLkJJTkRfSU5DQUxMX1NFUlZJQ0UiCiAgICAgICAgICAgIGFuZHJv"
+              "aWQ6ZXhwb3J0ZWQ9InRydWUiPgogICAgICAgICAgICA8bWV0YS1kYXRhCiAgICAgICAgICAgICAgICBhbmRyb2lk"
+              "Om5hbWU9ImFuZHJvaWQudGVsZWNvbS5JTl9DQUxMX1NFUlZJQ0VfVUkiCiAgICAgICAgICAgICAgICBhbmRyb2lk"
+              "OnZhbHVlPSJ0cnVlIiAvPgogICAgICAgICAgICA8aW50ZW50LWZpbHRlcj4KICAgICAgICAgICAgICAgIDxhY3Rp"
+              "b24gYW5kcm9pZDpuYW1lPSJhbmRyb2lkLnRlbGVjb20uSW5DYWxsU2VydmljZSIgLz4KICAgICAgICAgICAgPC9p"
+              "bnRlbnQtZmlsdGVyPgogICAgICAgIDwvc2VydmljZT4KICAgIDwvYXBwbGljYXRpb24+CjwvbWFuaWZlc3Q+"
+          )
+          open("app/src/main/AndroidManifest.xml", "wb").write(base64.b64decode(data))
           '
 
       - name: Set up JDK 17
