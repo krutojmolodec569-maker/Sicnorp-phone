@@ -14,54 +14,10 @@ jobs:
       - name: Fix Manifest
         run: |
           python3 -c '
-          p = "android" + "." + "telecom" + "." + "InCallService"
-          u = "android" + "." + "telecom" + "." + "IN_CALL_SERVICE_UI"
-          b = "android" + "." + "permission" + "." + "BIND_INCALL_SERVICE"
-          xml = f"""<?xml version="1.0" encoding="utf-8"?>
-          <manifest xmlns:android="http://android.com">
-              <uses-permission android:name="android.permission.CALL_PHONE" />
-              <uses-permission android:name="android.permission.MANAGE_OWN_CALLS" />
-              <uses-permission android:name="android.permission.READ_PHONE_STATE" />
-              <application
-                  android:allowBackup="true"
-                  android:label="Sicnorp Dialer"
-                  android:supportsRtl="true"
-                  android:theme="@style/Theme.AppCompat.DayNight.NoActionBar">
-                  <activity
-                      android:name=".MainActivity"
-                      android:exported="true">
-                      <intent-filter>
-                          <action android:name="android.intent.action.MAIN" />
-                          <category android:name="android.intent.category.LAUNCHER" />
-                      </intent-filter>
-                      <intent-filter>
-                          <action android:name="android.intent.action.DIAL" />
-                          <category android:name="android.intent.category.DEFAULT" />
-                      </intent-filter>
-                      <intent-filter>
-                          <action android:name="android.intent.action.DIAL" />
-                          <category android:name="android.intent.category.DEFAULT" />
-                          <data android:scheme="tel" />
-                      </intent-filter>
-                  </activity>
-                  <activity
-                      android:name=".CallActivity"
-                      android:exported="true"
-                      android:launchMode="singleTask" />
-                  <service
-                      android:name=".MyInCallService"
-                      android:permission="{b}"
-                      android:exported="true">
-                      <meta-data
-                          android:name="{u}"
-                          android:value="true" />
-                      <intent-filter>
-                          <action android:name="{p}" />
-                      </intent-filter>
-                  </service>
-              </application>
-          </manifest>"""
-          open("app/src/main/AndroidManifest.xml", "w").write(xml)
+          s = open("app/src/main/AndroidManifest.xml").read()
+          import re
+          s = re.sub(r"\[([^\]]+)\]\([^\)]+\)", r"\1", s)
+          open("app/src/main/AndroidManifest.xml", "w").write(s)
           '
 
       - name: Set up JDK 17
