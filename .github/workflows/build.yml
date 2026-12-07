@@ -32,8 +32,8 @@ jobs:
               "ICAgICAgICA8YWN0aW9uIGFuZHJvaWQ6bmFtZT0iYW5kcm9pZC5pbnRlbnQuYWN0aW9uLkRJQUwiIC8+CiAgICAg"
               "ICAgICAgICAgICA8Y2F0ZWdvcnkgYW5kcm9pZDpuYW1lPSJhbmRyb2lkLmludGVudC5jYXRlZ29yeS5ERUZBVUxU"
               "IiAvPgogICAgICAgICAgICA8L2ludGVudC1maWx0ZXI+CiAgICAgICAgICAgIDxpbnRlbnQtZmlsdGVyPgogICAg"
-              "ICAgICAgICAgICAgPGFjdGlvbiBhbmRyb2lkOm5hbWU9ImFuZHJvaWQuaW50ZW50LmFjdGlvbi5ESUFMIiAvPgog"
-              "ICAgICAgICAgICAgICAgPGNhdGVnb3J5IGFuZHJvaWQ6bmFtZT0iYW5kcm9pZC5pbnRlbnQuY2F0ZWdvcnkuREVG"
+              "ICAgICAgICAgICA8YWN0aW9uIGFuZHJvaWQ6bmFtZT0iYW5kcm9pZC5pbnRlbnQuYWN0aW9uLkRJQUwiIC8+CiAg"
+              "ICAgICAgICAgICAgICA8Y2F0ZWdvcnkgYW5kcm9pZDpuYW1lPSJhbmRyb2lkLmludGVudC5jYXRlZ29yeS5ERUY"
               "QVVMVCIgLz4KICAgICAgICAgICAgICAgIDxkYXRhIGFuZHJvaWQ6c2NoZW1lPSJ0ZWwiIC8+CiAgICAgICAgICAg"
               "IDwvaW50ZW50LWZpbHRlcj4KICAgICAgICA8L2FjdGl2aXR5PgogICAgICAgIDxhY3Rpdml0eQogICAgICAgICAg"
               "ICBhbmRyb2lkOm5hbWU9Ii5DYWxsQWN0aXZpdHkiCiAgICAgICAgICAgIGFuZHJvaWQ6ZXhwb3J0ZWQ9InRydWUi"
@@ -46,7 +46,8 @@ jobs:
               "b24gYW5kcm9pZDpuYW1lPSJhbmRyb2lkLnRlbGVjb20uSW5DYWxsU2VydmljZSIgLz4KICAgICAgICAgICAgPC9p"
               "bnRlbnQtZmlsdGVyPgogICAgICAgIDwvc2VydmljZT4KICAgIDwvYXBwbGljYXRpb24+CjwvbWFuaWZlc3Q+"
           )
-          open("app/src/main/AndroidManifest.xml", "wb").write(base64.b64decode(data))
+          xml = base64.b64decode(data).decode().replace("supportsRrl", "supportsRtl")
+          open("app/src/main/AndroidManifest.xml", "w").write(xml)
           '
 
       - name: Set up JDK 17
