@@ -11,6 +11,55 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Fix Manifest
+        run: |
+          cat << 'EOF' > app/src/main/AndroidManifest.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="http://android.com">
+              <uses-permission android:name="android.permission.CALL_PHONE" />
+              <uses-permission android:name="android.permission.MANAGE_OWN_CALLS" />
+              <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+              <application
+                  android:allowBackup="true"
+                  android:label="Sicnorp Dialer"
+                  android:supportsRtl="true"
+                  android:theme="@style/Theme.AppCompat.DayNight.NoActionBar">
+                  <activity
+                      android:name=".MainActivity"
+                      android:exported="true">
+                      <intent-filter>
+                          <action android:name="android.intent.action.MAIN" />
+                          <category android:name="android.intent.category.LAUNCHER" />
+                      </intent-filter>
+                      <intent-filter>
+                          <action android:name="android.intent.action.DIAL" />
+                          <category android:name="android.intent.category.DEFAULT" />
+                      </intent-filter>
+                      <intent-filter>
+                          <action android:name="android.intent.action.DIAL" />
+                          <category android:name="android.intent.category.DEFAULT" />
+                          <data android:scheme="tel" />
+                      </intent-filter>
+                  </activity>
+                  <activity
+                      android:name=".CallActivity"
+                      android:exported="true"
+                      android:launchMode="singleTask" />
+                  <service
+                      android:name=".MyInCallService"
+                      android:permission="android.permission.BIND_INCALL_SERVICE"
+                      android:exported="true">
+                      <meta-data
+                          android:name="android.telecom.IN_CALL_SERVICE_UI"
+                          android:value="true" />
+                      <intent-filter>
+                          <action android:name="android.telecom.InCallService" />
+                      </intent-filter>
+                  </service>
+              </application>
+          </manifest>
+          EOF
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
