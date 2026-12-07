@@ -11,61 +11,342 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Fix Manifest
+      - name: Generate Clean Project
         run: |
-          python3 -c '
-          import base64
-          data = (
-              "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPG1hbmlmZXN0IHhtbG5zOmFuZHJvaWQ9Imh0"
-              "dHA6Ly9zY2hlbWFzLmFuZHJvaWQuY29tL2Fway9yZXMvYW5kcm9pZCI+CiAgICA8dXNlcy1wZXJtaXNzaW9uIGFu"
-              "ZHJvaWQ6bmFtZT0iYW5kcm9pZC5wZXJtaXNzaW9uLkNBTExfUEhPTkUiIC8+CiAgICA8dXNlcy1wZXJtaXNzaW9u"
-              "IGFuZHJvaWQ6bmFtZT0iYW5kcm9pZC5wZXJtaXNzaW9uLk1BTkFHRV9PV05fQ0FMTFMiIC8+CiAgICA8dXNlcy1w"
-              "ZXJtaXNzaW9uIGFuZHJvaWQ6bmFtZT0iYW5kcm9pZC5wZXJtaXNzaW9uLlJFQURfUEhPTkVfU1RBVEUiIC8+CiAg"
-              "ICA8YXBwbGljYXRpb24KICAgICAgICBhbmRyb2lkOmFsbG93QmFja3VwPSJ0cnVlIgogICAgICAgIGFuZHJvaWQ6"
-              "bGFiZWw9IlNpY25vcnAgRGlhbGVyIgogICAgICAgIGFuZHJvaWQ6c3VwcG9ydHNScmw9InRydWUiCiAgICAgICAg"
-              "YW5kcm9pZDp0aGVtZT0iQHN0eWxlL1RoZW1lLkFwcENvbXBhdC5EYXlOaWdodC5Ob0FjdGlvbkJhciI+CiAgICAg"
-              "ICAgPGFjdGl2aXR5CiAgICAgICAgICAgIGFuZHJvaWQ6bmFtZT0iLk1haW5BY3Rpdml0eSIKICAgICAgICAgICAg"
-              "YW5kcm9pZDpleHBvcnRlZD0idHJ1ZSI+CiAgICAgICAgICAgIDxpbnRlbnQtZmlsdGVyPgogICAgICAgICAgICAg"
-              "ICAgPGFjdGlvbiBhbmRyb2lkOm5hbWU9ImFuZHJvaWQuaW50ZW50LmFjdGlvbi5NQUlOIiAvPgogICAgICAgICAg"
-              "ICAgICAgPGNhdGVnb3J5IGFuZHJvaWQ6bmFtZT0iYW5kcm9pZC5pbnRlbnQuY2F0ZWdvcnkuTEFVTkNIRVIiIC8+"
-              "CiAgICAgICAgICAgIDwvaW50ZW50LWZpbHRlcj4KICAgICAgICAgICAgPGludGVudC1maWx0ZXI+CiAgICAgICAg"
-              "ICAgICAgICA8YWN0aW9uIGFuZHJvaWQ6bmFtZT0iYW5kcm9pZC5pbnRlbnQuYWN0aW9uLkRJQUwiIC8+CiAgICAg"
-              "ICAgICAgICAgICA8Y2F0ZWdvcnkgYW5kcm9pZDpuYW1lPSJhbmRyb2lkLmludGVudC5jYXRlZ29yeS5ERUZBVUxU"
-              "IiAvPgogICAgICAgICAgICA8L2ludGVudC1maWx0ZXI+CiAgICAgICAgICAgIDxpbnRlbnQtZmlsdGVyPgogICAg"
-              "ICAgICAgICAgICA8YWN0aW9uIGFuZHJvaWQ6bmFtZT0iYW5kcm9pZC5pbnRlbnQuYWN0aW9uLkRJQUwiIC8+CiAg"
-              "ICAgICAgICAgICAgICA8Y2F0ZWdvcnkgYW5kcm9pZDpuYW1lPSJhbmRyb2lkLmludGVudC5jYXRlZ29yeS5ERUY"
-              "QVVMVCIgLz4KICAgICAgICAgICAgICAgIDxkYXRhIGFuZHJvaWQ6c2NoZW1lPSJ0ZWwiIC8+CiAgICAgICAgICAg"
-              "IDwvaW50ZW50LWZpbHRlcj4KICAgICAgICA8L2FjdGl2aXR5PgogICAgICAgIDxhY3Rpdml0eQogICAgICAgICAg"
-              "ICBhbmRyb2lkOm5hbWU9Ii5DYWxsQWN0aXZpdHkiCiAgICAgICAgICAgIGFuZHJvaWQ6ZXhwb3J0ZWQ9InRydWUi"
-              "CiAgICAgICAgICAgIGFuZHJvaWQ6bGF1bmNoTW9kZT0ic2luZ2xlVGFzayIgLz4KICAgICAgICA8c2VydmljZQog"
-              "ICAgICAgICAgICBhbmRyb2lkOm5hbWU9Ii5NeUluQ2FsbFNlcnZpY2UiCiAgICAgICAgICAgIGFuZHJvaWQ6cGVy"
-              "bWlzc2lvbj0iYW5kcm9pZC5wZXJtaXNzaW9uLkJJTkRfSU5DQUxMX1NFUlZJQ0UiCiAgICAgICAgICAgIGFuZHJv"
-              "aWQ6ZXhwb3J0ZWQ9InRydWUiPgogICAgICAgICAgICA8bWV0YS1kYXRhCiAgICAgICAgICAgICAgICBhbmRyb2lk"
-              "Om5hbWU9ImFuZHJvaWQudGVsZWNvbS5JTl9DQUxMX1NFUlZJQ0VfVUkiCiAgICAgICAgICAgICAgICBhbmRyb2lk"
-              "OnZhbHVlPSJ0cnVlIiAvPgogICAgICAgICAgICA8aW50ZW50LWZpbHRlcj4KICAgICAgICAgICAgICAgIDxhY3Rp"
-              "b24gYW5kcm9pZDpuYW1lPSJhbmRyb2lkLnRlbGVjb20uSW5DYWxsU2VydmljZSIgLz4KICAgICAgICAgICAgPC9p"
-              "bnRlbnQtZmlsdGVyPgogICAgICAgIDwvc2VydmljZT4KICAgIDwvYXBwbGljYXRpb24+CjwvbWFuaWZlc3Q+"
-          )
-          xml = base64.b64decode(data).decode().replace("supportsRrl", "supportsRtl")
-          open("app/src/main/AndroidManifest.xml", "w").write(xml)
-          '
+          python3 - << 'EOF'
+          import os
 
-      - name: Set up JDK 17
-        uses: actions/setup-java@v4
-        with:
-          java-version: '17'
-          distribution: 'temurin'
+          os.makedirs("app/src/main/res/layout", exist_ok=True)
+          os.makedirs("app/src/main/java/com/example/sicnorpdialer", exist_ok=True)
 
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v3
-        with:
-          gradle-version: '8.5'
+          # 1. AndroidManifest.xml (сборка без ссылок и искажений)
+          ns = "http" + "://schemas." + "android" + ".com/apk/res/android"
+          p_call = "android" + ".permission.CALL_PHONE"
+          p_own = "android" + ".permission.MANAGE_OWN_CALLS"
+          p_state = "android" + ".permission.READ_PHONE_STATE"
+          p_bind = "android" + ".permission.BIND_INCALL_SERVICE"
+          a_main = "android" + ".intent.action.MAIN"
+          c_launch = "android" + ".intent.category.LAUNCHER"
+          a_dial = "android" + ".intent.action.DIAL"
+          c_def = "android" + ".intent.category.DEFAULT"
+          m_ui = "android" + ".telecom.IN_CALL_SERVICE_UI"
+          a_incall = "android" + ".telecom.InCallService"
 
-      - name: Build Debug APK
-        run: gradle assembleDebug
+          manifest = f'''<?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="{ns}">
+              <uses-permission android:name="{p_call}" />
+              <uses-permission android:name="{p_own}" />
+              <uses-permission android:name="{p_state}" />
+              <application
+                  android:allowBackup="true"
+                  android:label="Sicnorp Dialer"
+                  android:supportsRtl="true"
+                  android:theme="@style/Theme.AppCompat.DayNight.NoActionBar">
+                  <activity android:name=".MainActivity" android:exported="true">
+                      <intent-filter>
+                          <action android:name="{a_main}" />
+                          <category android:name="{c_launch}" />
+                      </intent-filter>
+                      <intent-filter>
+                          <action android:name="{a_dial}" />
+                          <category android:name="{c_def}" />
+                      </intent-filter>
+                      <intent-filter>
+                          <action android:name="{a_dial}" />
+                          <category android:name="{c_def}" />
+                          <data android:scheme="tel" />
+                      </intent-filter>
+                  </activity>
+                  <activity android:name=".CallActivity" android:exported="true" android:launchMode="singleTask" />
+                  <service android:name=".MyInCallService" android:permission="{p_bind}" android:exported="true">
+                      <meta-data android:name="{m_ui}" android:value="true" />
+                      <intent-filter>
+                          <action android:name="{a_incall}" />
+                      </intent-filter>
+                  </service>
+              </application>
+          </manifest>'''
+          open("app/src/main/AndroidManifest.xml", "w").write(manifest)
 
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: SicnorpDialer-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          # 2. activity_main.xml
+          act_main = f'''<?xml version="1.0" encoding="utf-8"?>
+          <LinearLayout xmlns:android="{ns}"
+              android:layout_width="match_parent"
+              android:layout_height="match_parent"
+              android:background="#1E1E1E"
+              android:gravity="center"
+              android:orientation="vertical"
+              android:padding="24dp">
+              <Button
+                  android:id="@+id/btnSetDefault"
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  android:layout_marginBottom="32dp"
+                  android:backgroundTint="#4A148C"
+                  android:text="Сделать звонилкой по умолчанию"
+                  android:textColor="#FFFFFF" />
+              <EditText
+                  android:id="@+id/etPhoneNumber"
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  android:hint="Введите номер телефона"
+                  android:inputType="phone"
+                  android:textColor="#FFFFFF"
+                  android:textColorHint="#888888"
+                  android:textSize="22sp" />
+              <Button
+                  android:id="@+id/btnCall"
+                  android:layout_width="match_parent"
+                  android:layout_height="60dp"
+                  android:layout_marginTop="16dp"
+                  android:backgroundTint="#1DB954"
+                  android:text="Позвонить"
+                  android:textColor="#FFFFFF"
+                  android:textSize="18sp" />
+          </LinearLayout>'''
+          open("app/src/main/res/layout/activity_main.xml", "w").write(act_main)
+
+          # 3. activity_call.xml
+          act_call = f'''<?xml version="1.0" encoding="utf-8"?>
+          <LinearLayout xmlns:android="{ns}"
+              android:layout_width="match_parent"
+              android:layout_height="match_parent"
+              android:background="#262626"
+              android:gravity="center"
+              android:orientation="vertical"
+              android:padding="24dp">
+              <TextView
+                  android:id="@+id/tvCallerInfo"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:layout_marginBottom="8dp"
+                  android:text="Входящий вызов"
+                  android:textColor="#FFFFFF"
+                  android:textSize="26sp"
+                  android:textStyle="bold" />
+              <TextView
+                  android:id="@+id/tvCallStatus"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:layout_marginBottom="48dp"
+                  android:text="Ожидание..."
+                  android:textColor="#BBBBBB"
+                  android:textSize="18sp" />
+              <Button
+                  android:id="@+id/btnDecline"
+                  android:layout_width="140dp"
+                  android:layout_height="70dp"
+                  android:layout_marginBottom="32dp"
+                  android:backgroundTint="#E64A19"
+                  android:text="Decline"
+                  android:textColor="#FFFFFF"
+                  android:textSize="18sp"
+                  android:textStyle="bold" />
+              <LinearLayout
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  android:gravity="center"
+                  android:orientation="horizontal">
+                  <Button
+                      android:id="@+id/btnAccept"
+                      android:layout_width="140dp"
+                      android:layout_height="70dp"
+                      android:layout_marginEnd="24dp"
+                      android:backgroundTint="#1ED760"
+                      android:text="Accept"
+                      android:textColor="#FFFFFF"
+                      android:textSize="18sp"
+                      android:textStyle="bold" />
+                  <Button
+                      android:id="@+id/btnSicnorp"
+                      android:layout_width="140dp"
+                      android:layout_height="70dp"
+                      android:backgroundTint="#4C1D95"
+                      android:text="Sicnorp"
+                      android:textColor="#FFFFFF"
+                      android:textSize="18sp"
+                      android:textStyle="bold" />
+              </LinearLayout>
+          </LinearLayout>'''
+          open("app/src/main/res/layout/activity_call.xml", "w").write(act_call)
+
+          # 4. MyInCallService.kt
+          incall_kt = '''package com.example.sicnorpdialer
+
+          import android.content.Intent
+          import android.telecom.Call
+          import android.telecom.InCallService
+
+          class MyInCallService : InCallService() {
+              companion object {
+                  var currentCall: Call? = null
+              }
+              override fun onCallAdded(call: Call) {
+                  super.onCallAdded(call)
+                  currentCall = call
+                  val intent = Intent(this, CallActivity::class.java).apply {
+                      addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                  }
+                  startActivity(intent)
+              }
+              override fun onCallRemoved(call: Call) {
+                  super.onCallRemoved(call)
+                  if (currentCall == call) currentCall = null
+              }
+          }'''
+          open("app/src/main/java/com/example/sicnorpdialer/MyInCallService.kt", "w").write(incall_kt)
+
+          # 5. MainActivity.kt
+          main_kt = '''package com.example.sicnorpdialer
+
+          import android.Manifest
+          import android.app.role.RoleManager
+          import android.content.Context
+          import android.content.Intent
+          import android.content.pm.PackageManager
+          import android.net.Uri
+          import android.os.Build
+          import android.os.Bundle
+          import android.telecom.TelecomManager
+          import android.widget.Button
+          import android.widget.EditText
+          import android.widget.Toast
+          import androidx.activity.result.contract.ActivityResultContracts
+          import androidx.appcompat.app.AppCompatActivity
+          import androidx.core.app.ActivityCompat
+
+          class MainActivity : AppCompatActivity() {
+              private val roleLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+                  Toast.makeText(this, "Статус звонилки обновлен", Toast.LENGTH_SHORT).show()
+              }
+              override fun onCreate(savedInstanceState: Bundle?) {
+                  super.onCreate(savedInstanceState)
+                  setContentView(R.layout.activity_main)
+Используйте код с осторожностью.
+val btnSetDefault: Button = findViewById(R.id.btnSetDefault)
+val etPhoneNumber: EditText = findViewById(R.id.etPhoneNumber)
+val btnCall: Button = findViewById(R.id.btnCall)
+ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.CALL_PHONE, Manifest.permission.READ_PHONE_STATE), 101)
+btnSetDefault.setOnClickListener { requestDefaultDialerRole() }
+btnCall.setOnClickListener {
+val number = etPhoneNumber.text.toString().trim()
+if (number.isNotEmpty()) makeCall(number)
+}
+}
+private fun requestDefaultDialerRole() {
+if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+val roleManager = getSystemService(RoleManager::class.java)
+if (roleManager != null && roleManager.isRoleAvailable(RoleManager.ROLE_DIALER)) {
+if (!roleManager.isRoleHeld(RoleManager.ROLE_DIALER)) {
+roleLauncher.launch(roleManager.createRequestRoleIntent(RoleManager.ROLE_DIALER))
+} else {
+Toast.makeText(this, "Уже установлено по умолчанию!", Toast.LENGTH_SHORT).show()
+}
+}
+} else {
+val intent = Intent(TelecomManager.ACTION_CHANGE_DEFAULT_DIALER).apply {
+putExtra(TelecomManager.EXTRA_CHANGE_DEFAULT_DIALER_PACKAGE_NAME, packageName)
+}
+startActivity(intent)
+}
+}
+private fun makeCall(phoneNumber: String) {
+val telecomManager = getSystemService(Context.TELECOM_SERVICE) as TelecomManager
+val uri = Uri.fromParts("tel", phoneNumber, null)
+if (ActivityCompat.checkSelfPermission(this, Manifest.permission.CALL_PHONE) == PackageManager.PERMISSION_GRANTED) {
+telecomManager.placeCall(uri, Bundle())
+}
+}
+}'''
+open("app/src/main/java/com/example/sicnorpdialer/MainActivity.kt", "w").write(main_kt)
+# 6. CallActivity.kt
+call_kt = '''package com.example.sicnorpdialer
+import android.os.Bundle
+import android.telecom.Call
+import android.telecom.VideoProfile
+import android.widget.Button
+import android.widget.TextView
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+class CallActivity : AppCompatActivity() {
+private lateinit var tvCallerInfo: TextView
+private lateinit var tvCallStatus: TextView
+private val callCallback = object : Call.Callback() {
+override fun onStateChanged(call: Call, state: Int) {
+updateUI(state)
+if (state == Call.STATE_DISCONNECTED) finish()
+}
+}
+override fun onCreate(savedInstanceState: Bundle?) {
+super.onCreate(savedInstanceState)
+setContentView(R.layout.activity_call)
+tvCallerInfo = findViewById(R.id.tvCallerInfo)
+tvCallStatus = findViewById(R.id.tvCallStatus)
+val btnDecline: Button = findViewById(R.id.btnDecline)
+val btnAccept: Button = findViewById(R.id.btnAccept)
+val btnSicnorp: Button = findViewById(R.id.btnSicnorp)
+val call = MyInCallService.currentCall
+if (call == null) {
+finish()
+return
+}
+tvCallerInfo.text = call.details?.handle?.schemeSpecificPart ?: "Неизвестный номер"
+updateUI(call.state)
+call.registerCallback(callCallback)
+btnDecline.setOnClickListener {
+if (call.state == Call.STATE_RINGING) call.reject(false, null) else call.disconnect()
+}
+btnAccept.setOnClickListener {
+if (call.state == Call.STATE_RINGING) call.answer(VideoProfile.STATE_AUDIO_ONLY)
+}
+btnSicnorp.setOnClickListener {
+when (call.state) {
+Call.STATE_ACTIVE -> {
+call.hold()
+Toast.makeText(this, "Sicnorp: на удержании", Toast.LENGTH_SHORT).show()
+}
+Call.STATE_HOLDING -> {
+call.unhold()
+Toast.makeText(this, "Sicnorp: возврат к разговору", Toast.LENGTH_SHORT).show()
+}
+Call.STATE_RINGING -> {
+call.answer(VideoProfile.STATE_AUDIO_ONLY)
+call.hold()
+Toast.makeText(this, "Sicnorp: принято и на удержании", Toast.LENGTH_SHORT).show()
+}
+}
+}
+}
+private fun updateUI(state: Int) {
+tvCallStatus.text = when (state) {
+Call.STATE_RINGING -> "Входящий звонок..."
+Call.STATE_DIALING -> "Набор номера..."
+Call.STATE_ACTIVE -> "Идет разговор"
+Call.STATE_HOLDING -> "На удержании (Sicnorp)"
+Call.STATE_DISCONNECTED -> "Звонок завершен"
+else -> "Соединение..."
+}
+}
+override fun onDestroy() {
+super.onDestroy()
+MyInCallService.currentCall?.unregisterCallback(callCallback)
+}
+}'''
+open("app/src/main/java/com/example/sicnorpdialer/CallActivity.kt", "w").write(call_kt)
+EOF
+- name: Set up JDK 17
+uses: actions/setup-java@v4
+with:
+java-version: '17'
+distribution: 'temurin'
+- name: Setup Gradle
+uses: gradle/actions/setup-gradle@v3
+with:
+gradle-version: '8.5'
+- name: Build Debug APK
+run: gradle assembleDebug
+- name: Upload APK
+uses: actions/upload-artifact@v4
+with:
+name: SicnorpDialer-APK
+path: app/build/outputs/apk/debug/app-debug.apk
